@@ -14,7 +14,22 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 
-    <script src="./index.js"></script>
+    <script>
+        const root = ReactDOM.createRoot(document.getElementById("root"))
+
+        const App = () => {
+            const [count, setCount] = React.useState(1)
+            return React.createElement(
+                "button",
+                {
+                    onClick: () => setCount(prev => prev + 1)
+                },
+                count
+            )
+        }
+
+        root.render(React.createElement(App))
+    </script>
 
 </body>
 
